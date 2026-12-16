@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="Twin Lanterns is an original spot-the-difference game: three hand-drawn night scenes, two near-identical pictures, and a clock.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="14" cy="20" r="10" fill="#ffb454"></circle>
+      <circle cx="27" cy="20" r="10" fill="#3ec6b8" opacity="0.88"></circle>
+      <rect x="10" y="7" width="8" height="4" rx="1.5" fill="#5b3a22"></rect>
+      <rect x="23" y="7" width="8" height="4" rx="1.5" fill="#5b3a22"></rect>
+    </svg>
+    <div>
+      <p class="brand-name">Twin Lanterns</p>
+      <p class="brand-sub">Spot the difference</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button id="muteButton" class="icon-button" type="button" aria-label="Mute sound" title="Sound on or off (M)">♪</button>
+  </div>
+</header>
+
+<main>
+  <!-- Menu: pick a scene and a difficulty, then play. -->
+  <section id="menuScreen" class="screen menu-screen" aria-label="Choose a scene">
+    <div class="menu-hero">
+      <h1>Two pictures.<br><span class="hero-accent">A few quiet lies.</span></h1>
+      <p class="hero-copy">
+        Each scene is painted twice, with a handful of small changes hidden in the
+        second copy. Click either picture where they disagree — find them all
+        before the lanterns burn down.
+      </p>
+    </div>
+
+    <div id="sceneCards" class="scene-cards" role="radiogroup" aria-label="Scene"></div>
+
+    <div class="menu-controls">
+      <div class="difficulty-block">
+        <div id="difficultyPicker" class="segmented" role="radiogroup" aria-label="Difficulty"></div>
+        <p id="difficultyBlurb" class="difficulty-blurb"></p>
+      </div>
+      <button id="playButton" class="play-button" type="button">Light the lanterns →</button>
+    </div>
+
+    <ul class="how-to">
+      <li><strong>Click</strong> either picture to mark a difference</li>
+      <li><strong>Arrow keys + Enter</strong> aim and guess by keyboard</li>
+      <li><strong>H</strong> spends a hint · <strong>P</strong> pauses · <strong>M</strong> mutes</li>
+      <li>Quick finds chain a <strong>combo</strong> for bonus points</li>
+    </ul>
+  </section>
+
+  <!-- Play: HUD, the two pictures, and overlays for pause and the result. -->
+  <section id="playScreen" class="screen play-screen" aria-label="Game" hidden>
+    <div class="hud">
+      <div class="hud-scene">
+        <p id="hudSceneName" class="hud-scene-name">Lantern Row</p>
+        <p id="hudSceneMeta" class="hud-scene-meta">Scene 1 · Classic</p>
+      </div>
+      <div class="hud-remaining" aria-label="Differences remaining">
+        <span id="remainingCount" class="remaining-count">8</span>
+        <span class="remaining-label">still<br>hiding</span>
+        <span id="progressDots" class="progress-dots" aria-hidden="true"></span>
+      </div>
+      <div class="hud-clock">
+        <span id="clockText" class="clock-text">2:30</span>
+        <span class="clock-label">left</span>
+      </div>
+      <div class="hud-score">
+        <span id="scoreText" class="score-text">0</span>
+        <span id="comboText" class="combo-text">score</span>
+      </div>
+      <div class="hud-actions">
+        <button id="hintButton" class="hud-button" type="button" title="Spend a hint (H)">Hint · <span id="hintCount">3</span></button>
+        <button id="pauseButton" class="hud-button" type="button" title="Pause (P)">Pause</button>
+        <button id="menuButton" class="hud-button" type="button" title="Back to the menu">Menu</button>
+      </div>
+    </div>
+    <div class="timer-track" aria-hidden="true"><div id="timerBar" class="timer-bar"></div></div>
+
+    <div class="stage">
+      <figure class="panel-card">
+        <canvas id="leftPanel" aria-label="Left picture. Click where it differs from the right picture."></canvas>
+        <figcaption class="panel-chip">First painting</figcaption>
+      </figure>
+      <figure class="panel-card">
+        <canvas id="rightPanel" aria-label="Right picture. Click where it differs from the left picture."></canvas>
+        <figcaption class="panel-chip chip-alt">Second painting</figcaption>
+      </figure>
+
+      <div id="pauseOverlay" class="overlay" hidden>
+        <div class="overlay-card">
+          <p class="overlay-kicker">Paused</p>
+          <h2>The lanterns wait.</h2>
+          <p class="overlay-copy">The pictures are covered while you rest your eyes — no peeking, no clock.</p>
+          <div class="overlay-actions">
+            <button id="resumeButton" class="play-button" type="button">Keep looking</button>
+            <button id="pauseMenuButton" class="ghost-button" type="button">Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="overlay" hidden>
+        <div class="overlay-card">
+          <p id="endKicker" class="overlay-kicker">Scene complete</p>
+          <div id="endStars" class="end-stars" aria-hidden="true">★★★</div>
+          <h2 id="endTitle">Every lie found.</h2>
+          <p id="endCopy" class="overlay-copy"></p>
+          <dl class="end-stats">
+            <div><dt>Score</dt><dd id="endScore">0</dd></div>
+            <div><dt>Time left</dt><dd id="endTime">0:00</dd></div>
+            <div><dt>Accuracy</dt><dd id="endAccuracy">100%</dd></div>
+            <div><dt>Best combo</dt><dd id="endCombo">×1</dd></div>
+          </dl>
+          <div class="overlay-actions">
+            <button id="nextButton" class="play-button" type="button">Next scene →</button>
+            <button id="replayButton" class="ghost-button" type="button">Replay</button>
+            <button id="endMenuButton" class="ghost-button" type="button">Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-footer">
+      <p id="toast" class="toast" role="status">Click either picture where the two disagree.</p>
+      <p class="keys-hint">Arrows + Enter to guess · H hint · P pause · R restart</p>
+    </div>
+  </section>
+</main>
+
+<p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
