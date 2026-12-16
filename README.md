@@ -1,5 +1,11 @@
 # Twin Lanterns — Spot the Difference
 
+[![make.fun competition](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![live rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/seven07270/twin-lanterns-spot-the-difference/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![live reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/seven07270/twin-lanterns-spot-the-difference/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+
+Entered in [Make the best spot the difference game](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400) on make.fun.
+
 An original spot-the-difference game. Three hand-drawn night scenes are each
 painted twice by the game's own canvas code, with a handful of small changes
 hidden in the second copy: a moon that changes phase, a lantern that turns
